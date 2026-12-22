@@ -1,0 +1,6 @@
+{
+  "name": "HireWise AI",
+  "description": "AI-powered candidate screening, explainable scoring, comparison, and recruiting assistant platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

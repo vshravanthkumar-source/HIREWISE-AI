@@ -1,0 +1,551 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --quantum-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@theme {
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Legacy aliases retained for IntroSplash compatibility */
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Royal Quantum Orbit palette */
+  --color-plum-void: #10061f;
+  --color-plum-deep: #180b2d;
+  --color-plum-surface: #1e0f38;
+  --color-plum-glow: #4a146b;
+  --color-teal-glow: #0b4a57;
+  --color-champagne: #f5cf7a;
+  --color-aqua: #7ff3e1;
+  --color-violet: #b25cff;
+  --color-ivory-warm: #fff8ea;
+  --color-lavender-muted: #cdbfe0;
+
+  /* Mapped tokens for seamless propagation */
+  --color-ink: #10061f;
+  --color-void: #140826;
+  --color-surface: #1c0d33;
+  --color-surface-elevated: #251342;
+  --color-coral: #f5cf7a;
+  --color-coral-600: #d9b056;
+  --color-coral-500: #f5cf7a;
+  --color-coral-400: #fae0a2;
+  --color-gold: #f5cf7a;
+  --color-gold-600: #d9b056;
+  --color-gold-500: #f5cf7a;
+  --color-gold-400: #fae0a2;
+  --color-ice: #fff8ea;
+  --color-muted: #cdbfe0;
+
+  /* Legacy IntroSplash semantic tokens */
+  --color-navy: #0e0916;
+  --color-navy-light: #1e0f38;
+  --color-navy-950: #10061f;
+  --color-navy-900: #140826;
+  --color-navy-800: #1c0d33;
+  --color-navy-700: #2b164d;
+  --color-royal-blue: #b25cff;
+  --color-royal-600: #933ee0;
+  --color-royal-500: #b25cff;
+  --color-royal-400: #c885ff;
+  --color-ivory: #fff8ea;
+  --color-ivory-50: #160a2a;
+  --color-ivory-100: #10061f;
+  --color-ivory-200: #1e0f38;
+  --color-ivory-300: #331c59;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #10061f;
+    color: #fff8ea;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #10061f;
+    color: #fff8ea;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  select option {
+    background-color: #1b0d31;
+    color: #fff8ea;
+  }
+}
+
+/* Royal Quantum Orbit backdrop: #10061f with purple (#4a146b) top-left and teal (#0b4a57) bottom-right */
+.ambient-bg {
+  background-color: #10061f;
+  background-image:
+    radial-gradient(ellipse 68% 56% at 8% 4%, rgba(74, 20, 107, 0.72) 0%, transparent 58%),
+    radial-gradient(ellipse 64% 54% at 94% 96%, rgba(11, 74, 87, 0.68) 0%, transparent 58%),
+    radial-gradient(ellipse 46% 38% at 78% 12%, rgba(178, 92, 255, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 48% 36% at 22% 88%, rgba(245, 207, 122, 0.08) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Delicate celestial grid accent */
+.ambient-grid {
+  background-image:
+    linear-gradient(rgba(245, 207, 122, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 243, 225, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark plum glassmorphism surface */
+.glass-card {
+  background: linear-gradient(155deg, rgba(32, 14, 58, 0.76) 0%, rgba(19, 8, 36, 0.80) 100%);
+  border: 1px solid rgba(245, 207, 122, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 14px 40px rgba(4, 1, 12, 0.52),
+    inset 0 1px 0 rgba(255, 248, 234, 0.08);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(245, 207, 122, 0.42);
+  box-shadow:
+    0 18px 48px rgba(4, 1, 12, 0.58),
+    0 0 28px rgba(245, 207, 122, 0.14),
+    0 0 18px rgba(127, 243, 225, 0.08),
+    inset 0 1px 0 rgba(245, 207, 122, 0.18);
+}
+
+/* Nested subtle glass container */
+.glass-subcard {
+  background: rgba(16, 6, 31, 0.52);
+  border: 1px solid rgba(205, 191, 224, 0.14);
+}
+
+/* Rotating gold-and-aqua conic border for Sign-In Card */
+@keyframes quantum-border-spin {
+  to {
+    --quantum-angle: 360deg;
+  }
+}
+
+.quantum-border-card {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--quantum-angle),
+    #f5cf7a,
+    rgba(245, 207, 122, 0.18) 20%,
+    #7ff3e1 48%,
+    rgba(178, 92, 255, 0.35) 72%,
+    #f5cf7a 100%
+  );
+  animation: quantum-border-spin 7s linear infinite;
+  box-shadow:
+    0 24px 68px rgba(3, 0, 12, 0.68),
+    0 0 38px rgba(178, 92, 255, 0.16),
+    0 0 24px rgba(127, 243, 225, 0.12);
+}
+
+.quantum-border-inner {
+  border-radius: calc(1.5rem - 1.5px);
+  background: linear-gradient(160deg, rgba(28, 12, 52, 0.90) 0%, rgba(16, 6, 31, 0.92) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 234, 0.10);
+}
+
+/* Moving gold shimmer headline */
+@keyframes gold-shimmer-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.gold-shimmer-text {
+  background-image: linear-gradient(
+    110deg,
+    #f5cf7a 0%,
+    #fff8ea 24%,
+    #f5cf7a 42%,
+    #e0a943 58%,
+    #fff8ea 76%,
+    #f5cf7a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer-flow 5.5s linear infinite;
+}
+
+/* Signature gold -> aqua hairline divider */
+.gold-divider,
+.hw-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 207, 122, 0.62) 0%,
+    rgba(127, 243, 225, 0.34) 42%,
+    rgba(178, 92, 255, 0.16) 76%,
+    transparent 100%
+  );
+}
+
+/* Primary Champagne Gold Shimmer Button with 3D press effect */
+.btn-coral-gold,
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #d7a645 0%, #f5cf7a 36%, #fff1c9 54%, #f5cf7a 72%, #c99232 100%);
+  background-size: 220% 100%;
+  color: #10061f;
+  font-weight: 700;
+  box-shadow:
+    0 5px 0 #7b5514,
+    0 12px 28px rgba(245, 207, 122, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease, background-position 360ms ease;
+}
+
+.btn-coral-gold:hover:not(:disabled),
+.btn-gold-shimmer:hover:not(:disabled) {
+  background-position: 100% 0;
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 #7b5514,
+    0 16px 34px rgba(245, 207, 122, 0.38),
+    0 0 22px rgba(245, 207, 122, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.btn-coral-gold:active:not(:disabled),
+.btn-gold-shimmer:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #7b5514,
+    0 6px 14px rgba(245, 207, 122, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-coral-gold:disabled,
+.btn-gold-shimmer:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary translucent plum glass button */
+.btn-ghost-glass {
+  background: rgba(255, 248, 234, 0.045);
+  border: 1px solid rgba(205, 191, 224, 0.18);
+  color: #fff8ea;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms ease;
+}
+.btn-ghost-glass:hover:not(:disabled) {
+  background: rgba(127, 243, 225, 0.09);
+  border-color: rgba(245, 207, 122, 0.48);
+  color: #f5cf7a;
+}
+.btn-ghost-glass:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Dark plum input glowing aqua on focus */
+.hw-input {
+  background: rgba(16, 6, 31, 0.72);
+  border: 1px solid rgba(205, 191, 224, 0.20);
+  color: #fff8ea;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.hw-input::placeholder {
+  color: rgba(205, 191, 224, 0.58);
+}
+.hw-input:hover:not(:disabled) {
+  border-color: rgba(127, 243, 225, 0.36);
+}
+.hw-input:focus {
+  outline: none;
+  border-color: #7ff3e1;
+  box-shadow:
+    0 0 0 3px rgba(127, 243, 225, 0.20),
+    0 0 22px rgba(127, 243, 225, 0.18);
+  background: rgba(22, 9, 43, 0.88);
+}
+
+/* Animated dropzone border */
+@keyframes hw-border-pulse {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.upload-dropzone-shell {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.5px;
+  background: linear-gradient(
+    120deg,
+    rgba(245, 207, 122, 0.48),
+    rgba(127, 243, 225, 0.36),
+    rgba(178, 92, 255, 0.32),
+    rgba(245, 207, 122, 0.48)
+  );
+  background-size: 260% 260%;
+  animation: hw-border-pulse 7s ease infinite;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+.upload-dropzone-shell:hover,
+.upload-dropzone-shell-active {
+  background: linear-gradient(120deg, #f5cf7a, #7ff3e1, #b25cff, #f5cf7a);
+  background-size: 240% 240%;
+  animation: hw-border-pulse 2.6s ease infinite;
+  box-shadow:
+    0 0 34px rgba(127, 243, 225, 0.22),
+    0 0 60px rgba(245, 207, 122, 0.14);
+}
+
+/* Floating glass chips */
+@keyframes hw-float-chip {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-chip-1 {
+  animation: hw-float-chip 4.6s ease-in-out infinite;
+}
+.float-chip-2 {
+  animation: hw-float-chip 5.2s ease-in-out 0.6s infinite;
+}
+.float-chip-3 {
+  animation: hw-float-chip 4.9s ease-in-out 1.2s infinite;
+}
+
+/* Pulsing 3D aqua-violet Quanta orb button */
+@keyframes quanta-orb-pulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 28px rgba(11, 74, 87, 0.55),
+      0 0 22px rgba(127, 243, 225, 0.42),
+      0 0 42px rgba(178, 92, 255, 0.34),
+      inset -6px -8px 18px rgba(16, 6, 31, 0.55),
+      inset 6px 6px 14px rgba(255, 255, 255, 0.45);
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    box-shadow:
+      0 14px 36px rgba(11, 74, 87, 0.65),
+      0 0 32px rgba(127, 243, 225, 0.68),
+      0 0 62px rgba(178, 92, 255, 0.52),
+      inset -6px -8px 18px rgba(16, 6, 31, 0.45),
+      inset 6px 6px 16px rgba(255, 255, 255, 0.62);
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+.quanta-orb {
+  background: radial-gradient(circle at 30% 26%, #e8fffa 0%, #7ff3e1 28%, #5b8eff 60%, #b25cff 85%, #3c1060 100%);
+  animation: quanta-orb-pulse 3.2s ease-in-out infinite;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quanta-orb:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+.quanta-orb:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Dashboard staggered card slide-up */
+@keyframes hw-card-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dash-card-enter {
+  animation: hw-card-slide-up 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 3D bar grow-in animation */
+@keyframes hw-bar-grow {
+  from {
+    transform: scaleY(0.03);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.bar-3d-grow {
+  transform-origin: bottom center;
+  animation: hw-bar-grow 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 3D funnel disc reveal */
+@keyframes hw-disc-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.funnel-disc-enter {
+  animation: hw-disc-drop 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle page entrance transition */
+@keyframes hw-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.page-enter {
+  animation: hw-page-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Shimmer loading skeleton */
+@keyframes hw-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 15, 56, 0.72) 25%,
+    rgba(245, 207, 122, 0.12) 50%,
+    rgba(30, 15, 56, 0.72) 75%
+  );
+  background-size: 200% 100%;
+  animation: hw-shimmer 1.8s ease-in-out infinite;
+  border: 1px solid rgba(245, 207, 122, 0.08);
+}
+
+/* 3D Orbit ring spin keyframes for Quantum Entry Intro & Transition Loader */
+@keyframes q-orbit-a {
+  from { transform: rotateX(70deg) rotateY(-18deg) rotateZ(0deg); }
+  to { transform: rotateX(70deg) rotateY(-18deg) rotateZ(360deg); }
+}
+@keyframes q-orbit-b {
+  from { transform: rotateX(66deg) rotateY(42deg) rotateZ(0deg); }
+  to { transform: rotateX(66deg) rotateY(42deg) rotateZ(-360deg); }
+}
+@keyframes q-orbit-c {
+  from { transform: rotateX(74deg) rotateY(102deg) rotateZ(0deg); }
+  to { transform: rotateX(74deg) rotateY(102deg) rotateZ(360deg); }
+}
+
+.q-orbit-ring-a { animation: q-orbit-a 2.8s linear infinite; }
+.q-orbit-ring-b { animation: q-orbit-b 3.4s linear infinite; }
+.q-orbit-ring-c { animation: q-orbit-c 4.1s linear infinite; }
+
+/* Soft glow helpers for KPI & headings */
+.glow-coral {
+  text-shadow: 0 0 22px rgba(245, 207, 122, 0.42);
+}
+.glow-gold {
+  text-shadow: 0 0 22px rgba(245, 207, 122, 0.44);
+}
+.glow-aqua {
+  text-shadow: 0 0 20px rgba(127, 243, 225, 0.42);
+}
+.glow-violet {
+  text-shadow: 0 0 20px rgba(178, 92, 255, 0.42);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible aqua/gold focus ring */
+*:focus-visible {
+  outline: 2px solid #7ff3e1;
+  outline-offset: 2px;
+}
+
+/* Subtle plum-gold scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 207, 122, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(127, 243, 225, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .page-enter,
+  .upload-dropzone-shell,
+  .shimmer-skeleton,
+  .quantum-border-card,
+  .gold-shimmer-text,
+  .float-chip-1,
+  .float-chip-2,
+  .float-chip-3,
+  .quanta-orb,
+  .dash-card-enter,
+  .bar-3d-grow,
+  .funnel-disc-enter,
+  .q-orbit-ring-a,
+  .q-orbit-ring-b,
+  .q-orbit-ring-c {
+    animation: none !important;
+  }
+}
